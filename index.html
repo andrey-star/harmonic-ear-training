@@ -86,7 +86,7 @@
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
-      padding: 32px 20px 80px;
+      padding: 20px 20px 60px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -99,16 +99,16 @@
       max-width: 860px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 14px;
     }
 
     /* HEADER */
     header {
       border-bottom: 1px solid var(--border);
-      padding-bottom: 18px;
+      padding-bottom: 12px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 10px;
     }
 
     .header-top {
@@ -337,26 +337,31 @@
     /* MEASURE STRIP (TIMELINE) */
     .measure-strip {
       display: grid;
-      grid-template-columns: 1.4fr 0.7fr repeat(3, 1fr);
+      grid-template-columns: 1.35fr repeat(3, 1fr);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--surface);
       overflow: hidden;
     }
 
+    .measure-strip.strip-2 {
+      grid-template-columns: 1.35fr repeat(2, 1fr);
+    }
+
     .measure-strip.strip-4 {
-      grid-template-columns: 1.35fr 0.65fr repeat(4, 1fr);
+      grid-template-columns: 1.35fr repeat(4, 1fr);
     }
 
     @media (max-width: 640px) {
       .measure-strip,
+      .measure-strip.strip-2,
       .measure-strip.strip-4 {
         grid-template-columns: 1fr;
       }
     }
 
     .measure-node {
-      padding: 10px 8px;
+      padding: 7px 8px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -419,6 +424,10 @@
       gap: 12px;
     }
 
+    .chords-grid.grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     .chords-grid.grid-4 {
       grid-template-columns: repeat(4, 1fr);
     }
@@ -431,6 +440,7 @@
 
     @media (max-width: 720px) {
       .chords-grid,
+      .chords-grid.grid-2,
       .chords-grid.grid-4 {
         grid-template-columns: 1fr;
       }
@@ -545,26 +555,83 @@
       opacity: 0.75;
     }
 
-    /* STAGE 2: ROMAN NUMERAL SELECTOR */
+    /* STAGE 2: GROUPED ROMAN NUMERAL SELECTOR */
     .roman-container {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border-light);
+      gap: 7px;
     }
 
-    .roman-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+    .roman-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .roman-group-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 5px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .roman-group-row.hint-target-row {
+      background: var(--tonic-bg);
+      border-color: var(--tonic-border);
+    }
+
+    .roman-group-row.hint-dimmed-row {
+      opacity: 0.3;
+    }
+
+    .roman-fam-badge {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+    }
+
+    .roman-fam-badge.fam-T {
+      color: var(--tonic);
+      border-color: var(--tonic-border);
+      background: var(--tonic-bg);
+    }
+
+    .roman-fam-badge.fam-S {
+      color: var(--subdominant);
+      border-color: var(--subdominant-border);
+      background: var(--subdominant-bg);
+    }
+
+    .roman-fam-badge.fam-D {
+      color: var(--dominant);
+      border-color: var(--dominant-border);
+      background: var(--dominant-bg);
+    }
+
+    .roman-group-btns {
+      display: flex;
+      flex: 1;
+      gap: 5px;
     }
 
     .roman-btn {
-      padding: 5px 2px;
+      flex: 1;
+      padding: 6px 4px;
       text-align: center;
       font-family: var(--font-serif);
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 600;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -572,6 +639,34 @@
       color: var(--text);
       cursor: pointer;
       transition: 0.12s;
+    }
+
+    .hint-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 1px 7px;
+      border-radius: var(--radius);
+      font-size: 0.68rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      text-transform: none;
+      letter-spacing: 0;
+      white-space: nowrap;
+      transition: 0.12s;
+    }
+
+    .hint-btn:hover {
+      border-color: var(--ink);
+      color: var(--text);
+    }
+
+    .hint-btn.hint-used {
+      background: var(--tonic-bg);
+      border-color: var(--tonic-border);
+      color: var(--tonic);
+      cursor: default;
     }
 
     .roman-btn:hover {
@@ -612,6 +707,7 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
+      white-space: nowrap;
     }
 
     .verdict-pill.verdict-correct {
@@ -991,34 +1087,31 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 5px;
-      padding: 20px 10px;
+      gap: 3px;
+      padding: 10px 8px 6px;
       margin: auto 0;
     }
 
     .given-rn {
       font-family: var(--font-serif);
-      font-size: 1.7rem;
+      font-size: 1.55rem;
       font-weight: 600;
       color: var(--text);
       line-height: 1.1;
     }
 
     .given-fam {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 500;
       color: var(--text-muted);
     }
 
     .given-tag {
-      font-size: 0.67rem;
+      font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-dim);
-      padding: 2px 7px;
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .family-btn.btn-locked {
@@ -1369,9 +1462,12 @@
   <!-- HEADER -->
   <header>
     <div class="header-top">
-      <div class="title-group">
+      <div class="title-group" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
         <h1>Harmonic Ear Training</h1>
-        <p>Functional tonal analysis & voice leading in major and minor keys</p>
+        <div class="mode-tabs" role="tablist" aria-label="Practice mode">
+          <button class="mode-tab active" id="tab-mode-guided" onclick="setAppMode('guided')">Guided Path</button>
+          <button class="mode-tab" id="tab-mode-free" onclick="setAppMode('free')">Free Practice</button>
+        </div>
       </div>
 
       <div class="header-meta">
@@ -1383,15 +1479,6 @@
       </div>
     </div>
 
-    <!-- MODE SWITCHER -->
-    <div class="mode-bar">
-      <div class="mode-tabs" role="tablist" aria-label="Practice mode">
-        <button class="mode-tab active" id="tab-mode-guided" onclick="setAppMode('guided')">Guided Path</button>
-        <button class="mode-tab" id="tab-mode-free" onclick="setAppMode('free')">Free Practice</button>
-      </div>
-      <span id="mode-hint" style="font-size: 0.76rem; color: var(--text-muted);">Step-by-step chord unlocks &amp; cadence frames</span>
-    </div>
-
     <!-- GUIDED PATH LEVEL PANEL -->
     <div class="guided-panel" id="guided-panel">
       <div class="guided-levels-strip" id="guided-levels-strip">
@@ -1400,7 +1487,7 @@
       <div class="guided-info-row">
         <div>
           <div class="guided-level-title" id="guided-level-title">Level 1 · Tonic &amp; Dominant</div>
-          <div class="guided-level-desc" id="guided-level-desc">Isolate I and V inside a 1-chord cadence frame.</div>
+          <div class="guided-level-desc" id="guided-level-desc">Hear home → tension vs. tension → home.</div>
         </div>
         <div class="guided-mastery" id="guided-mastery">
           <!-- Rendered via JS -->
@@ -1497,27 +1584,23 @@
   <!-- MEASURE STRIP (TIMELINE) -->
   <div class="measure-strip" id="timeline">
     <div class="measure-node" id="node-anchor">
-      <span class="measure-tag">Tonic Anchor</span>
-      <span class="measure-content" id="timeline-anchor-text">Tonic I (C Maj)</span>
-    </div>
-    <div class="measure-node pause-node" id="node-pause">
-      <span class="measure-tag">Pause</span>
-      <span class="measure-content" style="font-size: 0.85rem; font-family: inherit;">1.1s</span>
+      <span class="measure-tag">Anchor</span>
+      <span class="measure-content" id="timeline-anchor-text">I (C Maj)</span>
     </div>
     <div class="measure-node" id="node-chord-0">
-      <span class="measure-tag">Chord I</span>
+      <span class="measure-tag">Chord 1</span>
       <span class="measure-content" id="timeline-c0-text">—</span>
     </div>
     <div class="measure-node" id="node-chord-1">
-      <span class="measure-tag">Chord II</span>
+      <span class="measure-tag">Chord 2</span>
       <span class="measure-content" id="timeline-c1-text">—</span>
     </div>
     <div class="measure-node" id="node-chord-2">
-      <span class="measure-tag">Chord III</span>
+      <span class="measure-tag">Chord 3</span>
       <span class="measure-content" id="timeline-c2-text">—</span>
     </div>
     <div class="measure-node hidden" id="node-chord-3">
-      <span class="measure-tag">Chord IV</span>
+      <span class="measure-tag">Chord 4</span>
       <span class="measure-content" id="timeline-c3-text">—</span>
     </div>
   </div>
@@ -1529,7 +1612,7 @@
       <!-- CHORD 1 CARD -->
       <div class="chord-card" id="card-chord-0">
         <div class="chord-header">
-          <div class="chord-title">Chord I</div>
+          <div class="chord-title">Chord 1</div>
           <button class="chord-btn-play" onclick="playSingleChord(0)">Listen</button>
         </div>
 
@@ -1555,14 +1638,17 @@
           </div>
         </div>
 
-        <!-- STAGE 2: ROMAN NUMERALS -->
+        <!-- STAGE 2: GROUPED ROMAN NUMERALS -->
         <div class="roman-container hidden" id="stage2-box-0">
           <div class="stage-label">
-            <span>Roman Numeral</span>
-            <span id="badge-rn-0"></span>
+            <span>Chord</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <button class="hint-btn" id="btn-hint-0" onclick="useFunctionHint(0)" title="Reveal only this chord's functional group (T, S, or D)">Hint</button>
+              <span id="badge-rn-0"></span>
+            </div>
           </div>
-          <div class="roman-grid" id="roman-grid-0">
-            <!-- Buttons injected via JS -->
+          <div class="roman-groups" id="roman-grid-0">
+            <!-- Grouped rows injected via JS -->
           </div>
         </div>
 
@@ -1583,7 +1669,7 @@
       <!-- CHORD 2 CARD -->
       <div class="chord-card" id="card-chord-1">
         <div class="chord-header">
-          <div class="chord-title">Chord II</div>
+          <div class="chord-title">Chord 2</div>
           <button class="chord-btn-play" onclick="playSingleChord(1)">Listen</button>
         </div>
 
@@ -1609,14 +1695,17 @@
           </div>
         </div>
 
-        <!-- STAGE 2: ROMAN NUMERALS -->
+        <!-- STAGE 2: GROUPED ROMAN NUMERALS -->
         <div class="roman-container hidden" id="stage2-box-1">
           <div class="stage-label">
-            <span>Roman Numeral</span>
-            <span id="badge-rn-1"></span>
+            <span>Chord</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <button class="hint-btn" id="btn-hint-1" onclick="useFunctionHint(1)" title="Reveal only this chord's functional group (T, S, or D)">Hint</button>
+              <span id="badge-rn-1"></span>
+            </div>
           </div>
-          <div class="roman-grid" id="roman-grid-1">
-            <!-- Buttons injected via JS -->
+          <div class="roman-groups" id="roman-grid-1">
+            <!-- Grouped rows injected via JS -->
           </div>
         </div>
 
@@ -1637,7 +1726,7 @@
       <!-- CHORD 3 CARD -->
       <div class="chord-card" id="card-chord-2">
         <div class="chord-header">
-          <div class="chord-title">Chord III</div>
+          <div class="chord-title">Chord 3</div>
           <button class="chord-btn-play" onclick="playSingleChord(2)">Listen</button>
         </div>
 
@@ -1663,14 +1752,17 @@
           </div>
         </div>
 
-        <!-- STAGE 2: ROMAN NUMERALS -->
+        <!-- STAGE 2: GROUPED ROMAN NUMERALS -->
         <div class="roman-container hidden" id="stage2-box-2">
           <div class="stage-label">
-            <span>Roman Numeral</span>
-            <span id="badge-rn-2"></span>
+            <span>Chord</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <button class="hint-btn" id="btn-hint-2" onclick="useFunctionHint(2)" title="Reveal only this chord's functional group (T, S, or D)">Hint</button>
+              <span id="badge-rn-2"></span>
+            </div>
           </div>
-          <div class="roman-grid" id="roman-grid-2">
-            <!-- Buttons injected via JS -->
+          <div class="roman-groups" id="roman-grid-2">
+            <!-- Grouped rows injected via JS -->
           </div>
         </div>
 
@@ -1691,7 +1783,7 @@
       <!-- CHORD 4 CARD (Shown in 4-chord mode) -->
       <div class="chord-card hidden" id="card-chord-3">
         <div class="chord-header">
-          <div class="chord-title">Chord IV</div>
+          <div class="chord-title">Chord 4</div>
           <button class="chord-btn-play" onclick="playSingleChord(3)">Listen</button>
         </div>
 
@@ -1717,14 +1809,17 @@
           </div>
         </div>
 
-        <!-- STAGE 2: ROMAN NUMERALS -->
+        <!-- STAGE 2: GROUPED ROMAN NUMERALS -->
         <div class="roman-container hidden" id="stage2-box-3">
           <div class="stage-label">
-            <span>Roman Numeral</span>
-            <span id="badge-rn-3"></span>
+            <span>Chord</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <button class="hint-btn" id="btn-hint-3" onclick="useFunctionHint(3)" title="Reveal only this chord's functional group (T, S, or D)">Hint</button>
+              <span id="badge-rn-3"></span>
+            </div>
           </div>
-          <div class="roman-grid" id="roman-grid-3">
-            <!-- Buttons injected via JS -->
+          <div class="roman-groups" id="roman-grid-3">
+            <!-- Grouped rows injected via JS -->
           </div>
         </div>
 
@@ -1750,7 +1845,11 @@
         <span id="prompt-status">Assign each chord to its functional family, then check.</span>
       </div>
 
-      <div style="display: flex; gap: 8px;">
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn hidden" id="btn-hear-guess" onclick="playLastCheckedGuessProgression(this)" title="Hear how your last checked guess sounds inside the progression">
+          <span>Hear Last Guess</span>
+          <kbd>G</kbd>
+        </button>
         <button class="btn hidden" id="btn-reveal-all" onclick="revealAnswers(true)">
           Reveal All
         </button>
@@ -2238,8 +2337,9 @@ const STATE = {
     { familyGuess: null, rnGuess: null }
   ],
 
-  // Snapshot of first-try guesses for post-solve Compare playback
+  // Snapshot of first-try guesses and most recently checked guesses for contextual playback
   firstGuesses: null,
+  lastCheckedGuesses: null,
 
   // Persisted history of checked exercises
   history: []
@@ -2264,65 +2364,61 @@ const GUIDED_LEVELS = [
     id: 1,
     short: "I · V",
     title: "Tonic & Dominant",
-    desc: "Lock in home vs. dominant tension in a 1-chord cadence frame.",
+    desc: "Hear home → tension (I → V) vs. tension → home (V → I).",
     vocab: ["I", "V"],
     templates: [
-      { rns: ["I", "V", "I"], given: [0, 2] },
-      { rns: ["I", "I", "I"], given: [0, 2] },
-      { rns: ["I", "V", "I"], given: [0, 2] },
-      { rns: ["I", "I", "V"], given: [0, 2] },
-      { rns: ["I", "V", "V"], given: [0, 2] }
+      { rns: ["I", "V"], given: [] },
+      { rns: ["V", "I"], given: [] }
     ]
   },
   {
     id: 2,
     short: "+ IV",
     title: "Enter Subdominant",
-    desc: "Hear IV (warm, away from home) distinct from I and V in a 1-chord frame.",
+    desc: "Spot IV against I and V.",
     vocab: ["I", "IV", "V"],
     templates: [
       { rns: ["I", "IV", "I"], given: [0, 2] },
-      { rns: ["I", "IV", "V", "I"], given: [0, 2, 3] },
       { rns: ["I", "V", "I"], given: [0, 2] },
-      { rns: ["I", "I", "V", "I"], given: [0, 2, 3] },
-      { rns: ["I", "IV", "I"], given: [0, 2] }
+      { rns: ["I", "IV", "V"], given: [0, 1] },
+      { rns: ["I", "IV", "I"], given: [0, 1] }
     ]
   },
   {
     id: 3,
     short: "I IV V (2)",
     title: "Primary Chords in Motion",
-    desc: "Track 2 consecutive mystery chords using only I, IV, and V.",
+    desc: "Track two moving primary chords in sequence.",
     vocab: ["I", "IV", "V"],
     templates: [
       { rns: ["I", "IV", "V", "I"], given: [0, 3] },
-      { rns: ["I", "I", "V", "I"], given: [0, 3] },
-      { rns: ["I", "I", "IV", "I"], given: [0, 3] },
       { rns: ["I", "IV", "V"], given: [0] },
       { rns: ["I", "V", "I"], given: [0] },
-      { rns: ["I", "IV", "I"], given: [0] }
+      { rns: ["I", "IV", "I"], given: [0] },
+      { rns: ["IV", "V", "I"], given: [0] },
+      { rns: ["V", "I", "IV"], given: [0] }
     ]
   },
   {
     id: 4,
     short: "+ vi",
     title: "Submediant Contrast",
-    desc: "Distinguish vi from IV and I (including deceptive V → vi resolutions).",
+    desc: "Distinguish vi from IV and I, including deceptive V → vi cadences.",
     vocab: ["I", "IV", "V", "vi"],
     templates: [
       { rns: ["I", "vi", "V", "I"], given: [0, 2, 3] },
       { rns: ["I", "IV", "V", "I"], given: [0, 2, 3] },
-      { rns: ["I", "vi", "IV", "V"], given: [0, 2, 3] },
-      { rns: ["I", "I", "IV", "V"], given: [0, 2, 3] },
       { rns: ["I", "V", "vi"], given: [0, 1] },
-      { rns: ["I", "V", "I"], given: [0, 1] }
+      { rns: ["I", "V", "I"], given: [0, 1] },
+      { rns: ["V", "vi", "IV"], given: [0, 2] },
+      { rns: ["V", "I", "IV"], given: [0, 2] }
     ]
   },
   {
     id: 5,
     short: "+ ii",
     title: "Predominant ii",
-    desc: "Contrast supertonic ii against IV and vi before a dominant V.",
+    desc: "Contrast ii against IV and vi leading into V.",
     vocab: ["I", "ii", "IV", "V", "vi"],
     templates: [
       { rns: ["I", "ii", "V", "I"], given: [0, 2, 3] },
@@ -2336,7 +2432,7 @@ const GUIDED_LEVELS = [
     id: 6,
     short: "5-Chord (2)",
     title: "Core 5 Chords in Motion",
-    desc: "Track 2 mystery chords across I, ii, IV, V, and vi.",
+    desc: "Track two chords across I, ii, IV, V, and vi.",
     vocab: ["I", "ii", "IV", "V", "vi"],
     templates: [
       { rns: ["I", "vi", "IV", "V"], given: [0, 3] },
@@ -2353,7 +2449,7 @@ const GUIDED_LEVELS = [
     id: 7,
     short: "+ vii°",
     title: "Leading-Tone Contrast",
-    desc: "Isolate diminished vii° against V in cadential resolutions.",
+    desc: "Distinguish diminished vii° from V in cadences.",
     vocab: ["I", "ii", "IV", "V", "vi", "vii°"],
     templates: [
       { rns: ["I", "IV", "vii°", "I"], given: [0, 1, 3] },
@@ -2368,7 +2464,7 @@ const GUIDED_LEVELS = [
     id: 8,
     short: "All 7",
     title: "Full Diatonic Palette",
-    desc: "All 7 diatonic chords (including iii) in open 3-chord progressions.",
+    desc: "All seven diatonic chords in open progressions.",
     vocab: ["I", "ii", "iii", "IV", "V", "vi", "vii°"],
     templates: null
   }
@@ -2455,9 +2551,8 @@ function renderGuidedPanel() {
   });
 
   const cur = getGuidedLevelDef();
-  const unlockedList = getUnlockedRNsForCurrentLevel().join(", ");
   document.getElementById("guided-level-title").innerText = `Level ${cur.id} · ${cur.title}`;
-  document.getElementById("guided-level-desc").innerText = `${cur.desc}  [Unlocked: ${unlockedList}]`;
+  document.getElementById("guided-level-desc").innerText = cur.desc;
 
   const res = (STATE.guidedProgress.results && STATE.guidedProgress.results[cur.id]) || [];
   const mastered = isLevelMastered(cur.id);
@@ -2469,9 +2564,14 @@ function renderGuidedPanel() {
     return `<span class="mastery-pip ${cls}"></span>`;
   }).join("");
 
+  const nextBtnHtml = (mastered && cur.id < GUIDED_LEVELS.length)
+    ? `<button class="advance-level-btn" onclick="selectGuidedLevel(${cur.id + 1})">Next: L${cur.id + 1} →</button>`
+    : "";
+
   masteryEl.innerHTML = `
     <span class="mastery-pips" title="Last 8 first-try results (6/8 or 5 in a row to master)">${pipsHtml}</span>
     <span>${mastered ? "Mastered ✓" : `${okCount}/${Math.max(res.length, 6)} clean`}</span>
+    ${nextBtnHtml}
   `;
 }
 
@@ -2483,9 +2583,6 @@ function setAppMode(mode, shouldGenerate = true) {
   const isGuided = STATE.appMode === "guided";
   document.getElementById("tab-mode-guided").classList.toggle("active", isGuided);
   document.getElementById("tab-mode-free").classList.toggle("active", !isGuided);
-  document.getElementById("mode-hint").innerText = isGuided
-    ? "Step-by-step chord unlocks & cadence frames"
-    : "Full 7-chord diatonic sandbox";
 
   document.getElementById("controls-grid").classList.toggle("guided-controls", isGuided);
   document.getElementById("ctrl-length").classList.toggle("hidden", isGuided);
@@ -2731,6 +2828,7 @@ function generateNewExercise(autoPlay = true) {
   STATE.isRevealed = false;
   STATE.justMasteredLevel = null;
   STATE.firstGuesses = null;
+  STATE.lastCheckedGuesses = null;
   STATE.userGuesses = STATE.progression.map(chord => (
     chord.isGiven
       ? { familyGuess: chord.def.family, rnGuess: chord.def.rn }
@@ -2773,18 +2871,13 @@ async function playSequence() {
   activePlaybackTimers.push(tonicTimer);
   currentDelay += tonicDur;
 
-  // Pause
+  // Pause between Tonic Anchor and Progression
   const pauseTimer = setTimeout(() => {
-    document.getElementById("node-anchor").classList.remove("active-playing");
-    document.getElementById("node-pause").classList.add("active-playing");
+    const anchorNode = document.getElementById("node-anchor");
+    if (anchorNode) anchorNode.classList.remove("active-playing");
   }, currentDelay * 1000);
   activePlaybackTimers.push(pauseTimer);
   currentDelay += pauseDur;
-
-  const endPauseTimer = setTimeout(() => {
-    document.getElementById("node-pause").classList.remove("active-playing");
-  }, currentDelay * 1000);
-  activePlaybackTimers.push(endPauseTimer);
 
   // 2. Play Progression (with 25ms legato overlap simulating acoustic pedal connection)
   STATE.progression.forEach((chord, i) => {
@@ -2975,6 +3068,143 @@ function getCompareRNForGuess(guessObj) {
   return null;
 }
 
+/**
+ * Builds a playback copy of the current progression with only the overridden
+ * chord slot(s) replaced by guessed Roman numerals. All non-overridden chords
+ * keep their exact original voicing & bass so the surrounding progression is
+ * 100% identical to the actual progression.
+ */
+function buildGuessedProgression(overrideMap) {
+  const isMinor = STATE.currentMode === "minor";
+  const tonicRN = isMinor ? "i" : "I";
+  let prevVoices = STATE.tonicAnchor ? STATE.tonicAnchor.upperVoices : null;
+  let prevBass = STATE.tonicAnchor ? STATE.tonicAnchor.bass : null;
+  let prevRN = STATE.tonicAnchor ? STATE.tonicAnchor.rn : tonicRN;
+
+  return STATE.progression.map((chord, idx) => {
+    const overrideRN = overrideMap && overrideMap[idx];
+    if (!overrideRN || overrideRN === chord.rn) {
+      prevVoices = chord.upperVoices;
+      prevBass = chord.bass;
+      prevRN = chord.rn;
+      return chord;
+    }
+
+    const def = getChordDefByRN(overrideRN) || chord.def;
+    const targetPcs = def.intervals.map(i => (STATE.currentRootMidi + i) % 12);
+    const bass = findBestBass(prevBass, (STATE.currentRootMidi + def.intervals[0]) % 12);
+    const isAuthenticResolution = (prevRN === "V" || prevRN === "vii°") && def.rn === tonicRN;
+    const upperVoices = findBestUpperVoicing(
+      prevVoices,
+      targetPcs,
+      63,
+      prevBass,
+      bass,
+      STATE.currentRootMidi,
+      isMinor,
+      isAuthenticResolution
+    );
+
+    prevVoices = upperVoices;
+    prevBass = bass;
+    prevRN = def.rn;
+
+    return { rn: def.rn, def, upperVoices, bass };
+  });
+}
+
+function scheduleProgressionPlayback(chords, startDelaySec = 0) {
+  const chordDur = getChordDuration();
+  let currentDelay = startDelaySec;
+
+  chords.forEach((chord, i) => {
+    const timer = setTimeout(() => {
+      document.querySelectorAll(".measure-node").forEach(n => n.classList.remove("active-playing"));
+      const node = document.getElementById(`node-chord-${i}`);
+      if (node) node.classList.add("active-playing");
+
+      document.querySelectorAll(".chord-card").forEach(c => c.classList.remove("active-sound"));
+      const card = document.getElementById(`card-chord-${i}`);
+      if (card) card.classList.add("active-sound");
+
+      playMidiChord(chord.upperVoices, chordDur + 0.025, chord.bass);
+    }, currentDelay * 1000);
+    activePlaybackTimers.push(timer);
+    currentDelay += chordDur;
+  });
+
+  return currentDelay;
+}
+
+async function playLastCheckedGuessProgression(btnEl = null) {
+  if (!STATE.lastCheckedGuesses) return;
+  stopAllPlayback();
+  await ensureAudioReady();
+
+  const overrideMap = {};
+  STATE.progression.forEach((chord, idx) => {
+    if (chord.isGiven) return;
+    const rn = getCompareRNForGuess(STATE.lastCheckedGuesses[idx]);
+    if (rn) overrideMap[idx] = rn;
+  });
+
+  const guessedProg = buildGuessedProgression(overrideMap);
+  if (btnEl) btnEl.classList.add("is-playing-compare");
+
+  const endSec = scheduleProgressionPlayback(guessedProg, 0);
+  const finishTimer = setTimeout(() => {
+    document.querySelectorAll(".active-playing, .active-sound, .is-playing-compare").forEach(el => {
+      el.classList.remove("active-playing", "active-sound", "is-playing-compare");
+    });
+  }, endSec * 1000);
+  activePlaybackTimers.push(finishTimer);
+}
+
+async function playGuessedInProgression(chordIndex, guessedRN, btnEl = null) {
+  stopAllPlayback();
+  await ensureAudioReady();
+
+  const guessedProg = buildGuessedProgression({ [chordIndex]: guessedRN });
+  if (btnEl) btnEl.classList.add("is-playing-compare");
+
+  const endSec = scheduleProgressionPlayback(guessedProg, 0);
+  const finishTimer = setTimeout(() => {
+    document.querySelectorAll(".active-playing, .active-sound, .is-playing-compare").forEach(el => {
+      el.classList.remove("active-playing", "active-sound", "is-playing-compare");
+    });
+  }, endSec * 1000);
+  activePlaybackTimers.push(finishTimer);
+}
+
+async function playCompareInProgression(chordIndex, guessedRN, btnEl = null) {
+  stopAllPlayback();
+  await ensureAudioReady();
+
+  const guessedProg = buildGuessedProgression({ [chordIndex]: guessedRN });
+  if (btnEl) btnEl.classList.add("is-playing-compare");
+
+  // 1. Play progression with guessed chord substituted in
+  const afterGuessSec = scheduleProgressionPlayback(guessedProg, 0);
+
+  // Brief clear pause between the two progressions
+  const pauseClear = setTimeout(() => {
+    document.querySelectorAll(".active-playing, .active-sound").forEach(el => {
+      el.classList.remove("active-playing", "active-sound");
+    });
+  }, afterGuessSec * 1000);
+  activePlaybackTimers.push(pauseClear);
+
+  // 2. Play actual progression
+  const afterActualSec = scheduleProgressionPlayback(STATE.progression, afterGuessSec + 0.85);
+
+  const finishTimer = setTimeout(() => {
+    document.querySelectorAll(".active-playing, .active-sound, .is-playing-compare").forEach(el => {
+      el.classList.remove("active-playing", "active-sound", "is-playing-compare");
+    });
+  }, afterActualSec * 1000);
+  activePlaybackTimers.push(finishTimer);
+}
+
 /* ========================================================================
    6. USER INTERACTION & STAGE GUESSING
    ======================================================================== */
@@ -2985,13 +3215,6 @@ function updateStage2CandidateHighlights(chordIndex, family) {
 
   grid.querySelectorAll(".roman-btn").forEach(btn => {
     btn.classList.remove("family-candidate-t", "family-candidate-s", "family-candidate-d", "family-dimmed");
-    if (!family) return;
-    const def = getChordDefByRN(btn.dataset.rn);
-    if (def && def.family === family) {
-      btn.classList.add(`family-candidate-${family.toLowerCase()}`);
-    } else {
-      btn.classList.add("family-dimmed");
-    }
   });
 }
 
@@ -3066,6 +3289,7 @@ function snapshotGuesses() {
 
 function recordCheckAttempt() {
   const guesses = snapshotGuesses();
+  STATE.lastCheckedGuesses = guesses;
   if (!STATE.hasChecked) {
     STATE.hasChecked = true;
     STATE.firstGuesses = guesses;
@@ -3177,8 +3401,8 @@ function submitAnswers() {
       const badgeRN = document.getElementById(`badge-rn-${i}`);
       if (badgeRN) {
         badgeRN.innerHTML = isRNCorrect
-          ? `<span class="verdict-pill verdict-correct">✓ Correct</span>`
-          : `<span class="verdict-pill verdict-incorrect">✗ Incorrect</span>`;
+          ? `<span class="verdict-pill verdict-correct">✓</span>`
+          : `<span class="verdict-pill verdict-incorrect">✗</span>`;
       }
       const rnGrid = document.getElementById(`roman-grid-${i}`);
       if (rnGrid) {
@@ -3195,7 +3419,9 @@ function submitAnswers() {
   if (correctCount === totalMystery) {
     revealAnswers(false);
   } else {
-    promptStatus.innerHTML = `<span style="color: var(--text-muted);">${correctCount} of ${totalMystery} correct. Re-listen and adjust the marked chord(s), then check again — or click <strong>Reveal All</strong>.</span>`;
+    const hearGuessBtn = document.getElementById("btn-hear-guess");
+    if (hearGuessBtn) hearGuessBtn.classList.remove("hidden");
+    promptStatus.innerHTML = `<span style="color: var(--text-muted);">${correctCount} of ${totalMystery} correct. Press <kbd>G</kbd> to hear your guess in the progression vs. <kbd>Space</kbd> for actual, then adjust.</span>`;
   }
 }
 
@@ -3233,14 +3459,11 @@ function revealAnswers(isDirectReveal = false) {
 
     const badgeFam = document.getElementById(`badge-fam-${i}`);
     if (badgeFam) {
-      if (!hasGuess && isDirectReveal) {
-        badgeFam.innerHTML = `<span class="verdict-pill verdict-revealed">Revealed</span>`;
-      } else if (isFamCorrect) {
-        badgeFam.innerHTML = `<span class="verdict-pill verdict-correct">✓ Correct</span>`;
-      } else {
-        badgeFam.innerHTML = `<span class="verdict-pill verdict-incorrect">✗ Incorrect</span>`;
-      }
+      badgeFam.innerHTML = "";
     }
+
+    const hintBtn = document.getElementById(`btn-hint-${i}`);
+    if (hintBtn) hintBtn.classList.add("hidden");
 
     if (card) {
       const famButtons = card.querySelectorAll(".family-btn");
@@ -3276,34 +3499,31 @@ function revealAnswers(isDirectReveal = false) {
     if (isChordCorrectFinal) {
       fbTitle.innerHTML = `
         <div class="feedback-status-row">
-          <span class="feedback-tag tag-correct">✓ Correct</span>
+          <span class="feedback-tag tag-correct">✓</span>
           <span class="feedback-headline">${actualRN} · ${famNameMap[actualFam]}</span>
         </div>`;
-      fbDesc.className = "feedback-desc-text";
-      fbDesc.innerText = chord.def.reason;
     } else if (!hasGuess && isDirectReveal) {
       fbTitle.innerHTML = `
         <div class="feedback-status-row">
-          <span class="feedback-tag tag-revealed">Revealed</span>
+          <span class="feedback-tag tag-revealed">Actual</span>
           <span class="feedback-headline">${actualRN} · ${famNameMap[actualFam]}</span>
         </div>`;
-      fbDesc.className = "feedback-desc-text";
-      fbDesc.innerText = chord.def.reason;
     } else {
       const yourLabel = (STATE.stage2Enabled && guess.rnGuess)
-        ? `${guess.rnGuess} (${famNameMap[guess.familyGuess] || "—"})`
-        : (guess.familyGuess ? famNameMap[guess.familyGuess] : "Unanswered");
+        ? guess.rnGuess
+        : (guess.familyGuess || "—");
       fbTitle.innerHTML = `
         <div class="feedback-status-row">
-          <span class="feedback-tag tag-incorrect">✗ Incorrect</span>
+          <span class="feedback-tag tag-incorrect">✗</span>
           <span class="feedback-headline">${actualRN} · ${famNameMap[actualFam]}</span>
-          <span class="feedback-guess-note">(Chosen: ${yourLabel})</span>
+          <span class="feedback-guess-note">(${yourLabel})</span>
         </div>`;
-      fbDesc.className = "feedback-desc-text";
-      fbDesc.innerText = chord.def.reason;
     }
 
-    fbNotes.innerHTML = `${actualRN} (${chord.def.quality}) · Bass: ${bassNoteName} · Upper: ${upperVoicedNames}`;
+    fbDesc.className = "hidden";
+    fbDesc.innerText = "";
+
+    fbNotes.innerHTML = `${chord.def.quality} · ${bassNoteName} / ${upperVoicedNames}`;
 
     // Contrastive Playback: Compare Guess vs. Actual (works on missed chords or first-try misses corrected on retry)
     if (fbCompare) {
@@ -3315,9 +3535,8 @@ function revealAnswers(isDirectReveal = false) {
       if (compareCandidate && compareCandidate !== actualRN) {
         fbCompare.classList.remove("hidden");
         fbCompare.innerHTML = `
-          <button class="compare-btn compare-primary" onclick="playCompareChords(${i}, '${compareCandidate}', this)">Compare: ${compareCandidate} → ${actualRN}</button>
-          <button class="compare-btn" onclick="playGuessedChord(${i}, '${compareCandidate}', this)">Guess (${compareCandidate})</button>
-          <button class="compare-btn" onclick="playSingleChord(${i})">Actual (${actualRN})</button>
+          <button class="compare-btn compare-primary" onclick="playCompareInProgression(${i}, '${compareCandidate}', this)">Compare: ${compareCandidate} → ${actualRN}</button>
+          <button class="compare-btn" onclick="playGuessedInProgression(${i}, '${compareCandidate}', this)">Guess (${compareCandidate})</button>
         `;
       } else {
         fbCompare.classList.add("hidden");
@@ -3333,17 +3552,14 @@ function revealAnswers(isDirectReveal = false) {
 
       const badgeRN = document.getElementById(`badge-rn-${i}`);
       if (badgeRN) {
-        if (!hasRNGuess && isDirectReveal) {
-          badgeRN.innerHTML = `<span class="verdict-pill verdict-revealed">${actualRN}</span>`;
-        } else if (isRNCorrect) {
-          badgeRN.innerHTML = `<span class="verdict-pill verdict-correct">✓ ${actualRN}</span>`;
-        } else {
-          badgeRN.innerHTML = `<span class="verdict-pill verdict-incorrect">✗ Actual: ${actualRN}</span>`;
-        }
+        badgeRN.innerHTML = "";
       }
 
       const rnGrid = document.getElementById(`roman-grid-${i}`);
       if (rnGrid) {
+        rnGrid.querySelectorAll(".roman-group-row").forEach(row => {
+          row.classList.remove("hint-target-row", "hint-dimmed-row");
+        });
         rnGrid.querySelectorAll(".roman-btn").forEach(btn => {
           btn.classList.remove("btn-correct-choice", "btn-wrong-choice", "btn-actual-target", "family-dimmed");
           if (btn.dataset.rn === actualRN && !isRNCorrect) {
@@ -3363,6 +3579,8 @@ function revealAnswers(isDirectReveal = false) {
 
   document.getElementById("btn-submit").classList.add("hidden");
   document.getElementById("btn-reveal-all").classList.add("hidden");
+  const hearGuessBtn = document.getElementById("btn-hear-guess");
+  if (hearGuessBtn) hearGuessBtn.classList.add("hidden");
   const promptStatus = document.getElementById("prompt-status");
 
   if (STATE.justMasteredLevel && STATE.justMasteredLevel < GUIDED_LEVELS.length) {
@@ -3461,42 +3679,84 @@ function updateModeLabelsAndButtons() {
   buildRomanButtons();
 }
 
+function useFunctionHint(chordIndex) {
+  if (STATE.isRevealed) return;
+  const chord = STATE.progression[chordIndex];
+  if (!chord || chord.isGiven) return;
+
+  const actualFam = chord.def.family;
+  const famNameMap = { "T": "Tonic (T)", "S": "Subdominant (S)", "D": "Dominant (D)" };
+  const rnGrid = document.getElementById(`roman-grid-${chordIndex}`);
+  if (rnGrid) {
+    rnGrid.querySelectorAll(".roman-group-row").forEach(row => {
+      const isMatch = row.dataset.fam === actualFam;
+      row.classList.toggle("hint-target-row", isMatch);
+      row.classList.toggle("hint-dimmed-row", !isMatch);
+    });
+  }
+
+  const hintBtn = document.getElementById(`btn-hint-${chordIndex}`);
+  if (hintBtn) {
+    hintBtn.innerText = famNameMap[actualFam];
+    hintBtn.classList.add("hint-used");
+  }
+}
+
 function applyGuidedVocabToCard(cardIndex) {
   const card = document.getElementById(`card-chord-${cardIndex}`);
   if (!card) return;
   const rnGrid = document.getElementById(`roman-grid-${cardIndex}`);
+  const hintBtn = document.getElementById(`btn-hint-${cardIndex}`);
   const isGuided = STATE.appMode === "guided";
 
   if (!isGuided) {
     card.querySelectorAll(".family-btn").forEach(btn => btn.classList.remove("btn-locked"));
-    if (rnGrid) rnGrid.querySelectorAll(".roman-btn").forEach(btn => btn.classList.remove("hidden"));
+    if (rnGrid) {
+      rnGrid.querySelectorAll(".roman-group-row").forEach(row => row.classList.remove("hidden"));
+      rnGrid.querySelectorAll(".roman-btn").forEach(btn => btn.classList.remove("hidden"));
+    }
+    if (hintBtn) hintBtn.classList.remove("hidden");
     return;
   }
 
   const unlockedRNs = getUnlockedRNsForCurrentLevel();
-  const unlockedFams = new Set(
-    unlockedRNs.map(rn => {
-      const d = getChordDefByRN(rn);
-      return d ? d.family : null;
-    }).filter(Boolean)
-  );
+  const familyCounts = { T: 0, S: 0, D: 0 };
+  unlockedRNs.forEach(rn => {
+    const d = getChordDefByRN(rn);
+    if (d) familyCounts[d.family]++;
+  });
 
   card.querySelectorAll(".family-btn").forEach(btn => {
-    btn.classList.toggle("btn-locked", !unlockedFams.has(btn.dataset.fam));
+    btn.classList.toggle("btn-locked", !familyCounts[btn.dataset.fam]);
   });
 
   if (rnGrid) {
     rnGrid.querySelectorAll(".roman-btn").forEach(btn => {
       btn.classList.toggle("hidden", !unlockedRNs.includes(btn.dataset.rn));
     });
+    rnGrid.querySelectorAll(".roman-group-row").forEach(row => {
+      row.classList.toggle("hidden", !familyCounts[row.dataset.fam]);
+    });
+  }
+
+  // Only show Hint: T/S/D when at least one unlocked family has 2+ chords (otherwise revealing T/S/D spoils the exact chord)
+  if (hintBtn) {
+    const hasMultiChordFamily = Object.values(familyCounts).some(c => c >= 2);
+    hintBtn.classList.toggle("hidden", !hasMultiChordFamily);
   }
 }
 
 function resetUI() {
-  const isFour = STATE.progressionLength === 4;
+  const len = STATE.progressionLength;
+  const isTwo = len === 2;
+  const isFour = len === 4;
   const famNameMap = { "T": "Tonic", "S": "Subdominant", "D": "Dominant" };
+  document.getElementById("timeline").classList.toggle("strip-2", isTwo);
   document.getElementById("timeline").classList.toggle("strip-4", isFour);
+  document.getElementById("chords-grid").classList.toggle("grid-2", isTwo);
   document.getElementById("chords-grid").classList.toggle("grid-4", isFour);
+  document.getElementById("node-chord-2").classList.toggle("hidden", len < 3);
+  document.getElementById("card-chord-2").classList.toggle("hidden", len < 3);
   document.getElementById("node-chord-3").classList.toggle("hidden", !isFour);
   document.getElementById("card-chord-3").classList.toggle("hidden", !isFour);
 
@@ -3526,12 +3786,25 @@ function resetUI() {
       card.classList.remove("card-correct", "card-incorrect", "card-unanswered");
       card.classList.toggle("card-given", isGiven);
       const stageBlock = card.querySelector(".stage-block");
-      if (stageBlock) stageBlock.classList.toggle("hidden", isGiven);
+      if (stageBlock) stageBlock.classList.toggle("hidden", isGiven || STATE.stage2Enabled);
     }
 
     const stage2Box = document.getElementById(`stage2-box-${i}`);
     if (stage2Box) {
       stage2Box.classList.toggle("hidden", isGiven || !STATE.stage2Enabled);
+    }
+
+    const rnGrid = document.getElementById(`roman-grid-${i}`);
+    if (rnGrid) {
+      rnGrid.querySelectorAll(".roman-group-row").forEach(row => {
+        row.classList.remove("hint-target-row", "hint-dimmed-row");
+      });
+    }
+
+    const hintBtn = document.getElementById(`btn-hint-${i}`);
+    if (hintBtn) {
+      hintBtn.innerText = "Hint";
+      hintBtn.classList.remove("hint-used");
     }
 
     const givenBox = document.getElementById(`given-box-${i}`);
@@ -3541,7 +3814,7 @@ function resetUI() {
         givenBox.innerHTML = `
           <div class="given-rn">${chord.def.rn}</div>
           <div class="given-fam">${famNameMap[chord.def.family]} (${chord.def.family})</div>
-          <div class="given-tag">Given Frame</div>
+          <div class="given-tag">Given</div>
         `;
       } else {
         givenBox.classList.add("hidden");
@@ -3580,6 +3853,8 @@ function resetUI() {
 
   document.getElementById("btn-submit").classList.remove("hidden");
   document.getElementById("btn-reveal-all").classList.remove("hidden");
+  const hearGuessBtn = document.getElementById("btn-hear-guess");
+  if (hearGuessBtn) hearGuessBtn.classList.add("hidden");
   document.getElementById("prompt-status").innerText = STATE.appMode === "guided"
     ? "Identify the mystery chord(s) in the frame, then check."
     : "Assign each chord to its functional family, then check.";
@@ -3588,7 +3863,7 @@ function resetUI() {
 function updateTimelineDisplay() {
   const keyDef = KEY_DEFS[STATE.currentKeyName] || KEY_DEFS["C"];
   const tonicRN = STATE.currentMode === "minor" ? "i" : "I";
-  document.getElementById("timeline-anchor-text").innerText = `Tonic ${tonicRN} (${keyDef.label})`;
+  document.getElementById("timeline-anchor-text").innerText = `${tonicRN} (${keyDef.label})`;
 }
 
 function onKeyChange() {
@@ -3613,27 +3888,65 @@ function onTempoChange(val) {
 function onStage2Toggle(enabled) {
   STATE.stage2Enabled = enabled;
   for (let i = 0; i < 4; i++) {
+    const chord = STATE.progression[i];
+    const isGiven = Boolean(chord && chord.isGiven);
+    const card = document.getElementById(`card-chord-${i}`);
+    if (card) {
+      const stageBlock = card.querySelector(".stage-block");
+      if (stageBlock) stageBlock.classList.toggle("hidden", isGiven || enabled);
+    }
     const box = document.getElementById(`stage2-box-${i}`);
     if (box) {
-      box.classList.toggle("hidden", !enabled);
+      box.classList.toggle("hidden", isGiven || !enabled);
     }
   }
 }
 
 function buildRomanButtons() {
-  const chordTable = getActiveChordTable();
+  const isMinor = STATE.currentMode === "minor";
+  const groupedOrder = isMinor
+    ? [
+        { fam: "T", rns: ["i", "VI", "III"] },
+        { fam: "S", rns: ["iv", "ii°"] },
+        { fam: "D", rns: ["V", "vii°"] }
+      ]
+    : [
+        { fam: "T", rns: ["I", "vi", "iii"] },
+        { fam: "S", rns: ["IV", "ii"] },
+        { fam: "D", rns: ["V", "vii°"] }
+      ];
+
   for (let i = 0; i < 4; i++) {
-    const grid = document.getElementById(`roman-grid-${i}`);
-    if (!grid) continue;
-    grid.innerHTML = "";
-    chordTable.forEach(chord => {
-      const btn = document.createElement("button");
-      btn.className = "roman-btn";
-      btn.dataset.rn = chord.rn;
-      btn.innerText = chord.rn;
-      btn.title = `${chord.rn} (${chord.quality})`;
-      btn.onclick = () => selectRomanNumeral(i, chord.rn);
-      grid.appendChild(btn);
+    const container = document.getElementById(`roman-grid-${i}`);
+    if (!container) continue;
+    container.innerHTML = "";
+    groupedOrder.forEach(group => {
+      const row = document.createElement("div");
+      row.className = "roman-group-row";
+      row.dataset.fam = group.fam;
+
+      const badge = document.createElement("span");
+      badge.className = `roman-fam-badge fam-${group.fam}`;
+      badge.innerText = group.fam;
+      row.appendChild(badge);
+
+      const btnsWrap = document.createElement("div");
+      btnsWrap.className = "roman-group-btns";
+
+      group.rns.forEach(rn => {
+        const chord = getChordDefByRN(rn);
+        if (!chord) return;
+        const btn = document.createElement("button");
+        btn.className = "roman-btn";
+        btn.dataset.rn = chord.rn;
+        btn.innerText = chord.rn;
+        btn.title = `${chord.rn} (${chord.quality})`;
+        btn.onclick = () => selectRomanNumeral(i, chord.rn);
+        btnsWrap.appendChild(btn);
+      });
+
+      row.appendChild(btnsWrap);
+      container.appendChild(row);
     });
   }
 }
@@ -3740,6 +4053,11 @@ document.addEventListener("keydown", (e) => {
     playSequence();
   } else if (e.key === "a" || e.key === "A") {
     playAnchorOnly();
+  } else if (e.key === "g" || e.key === "G") {
+    const hearBtn = document.getElementById("btn-hear-guess");
+    if (hearBtn && !hearBtn.classList.contains("hidden")) {
+      playLastCheckedGuessProgression(hearBtn);
+    }
   } else if (e.key === "n" || e.key === "N") {
     generateNewExercise(true);
   } else if (e.key === "Enter") {
